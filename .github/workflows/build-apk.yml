@@ -21,7 +21,10 @@ jobs:
       - name: Check Gradle availability
         run: ./gradlew --version
       - name: Install Android SDK
-        run: sdkmanager --channel=3 "platforms;android-37"
+        run: sdkmanager "platforms;android-36"
+      - name: Try SDK 36 compatibility
+        run: |
+          sed -i "s/compileSdk = 37/compileSdk = 36/g" app/build.gradle.kts baselineprofile/build.gradle.kts
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
