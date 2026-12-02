@@ -21,7 +21,7 @@ jobs:
       - name: Check Gradle availability
         run: ./gradlew --version
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-36"
+        run: sdkmanager --list --channel=3 | grep -E "platforms;android-(36|37)|build-tools;37"
       - name: Try SDK 36 compatibility
         run: |
           sed -i "s/compileSdk = 37/compileSdk = 36/g" app/build.gradle.kts baselineprofile/build.gradle.kts
